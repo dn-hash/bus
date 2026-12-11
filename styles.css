@@ -1,0 +1,31 @@
+:root {
+    --brand-dark: #151D28;
+    --brand-charcoal: #22252A;
+    --brand-teal: #008E9B;
+    --brand-teal-hover: #007A85;
+    --brand-teal-light: #4DD0E1;
+    --brand-gray-bg: #F4F5F7;
+    --text-main: #1E293B;
+    --bg-white: #FFFFFF;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-white);
+}
+
+/* ซ่อนแถบเลื่อน (Scrollbar) ของสไลด์ */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+}
+
+@supports (scrollbar-width: none) {
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+}

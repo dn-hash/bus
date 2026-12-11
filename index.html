@@ -1,0 +1,1042 @@
+﻿<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <title>BUS - บริการให้เช่ารถบัสครบวงจร</title>
+    <!-- เรียกใช้ Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ฟอนต์ Prompt จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ไอคอน Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#151D28',
+                            charcoal: '#22252A',
+                            teal: '#008E9B',
+                            tealHover: '#007A85',
+                            grayBg: '#F4F5F7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white antialiased selection:bg-[#008E9B] selection:text-white">
+
+    <!-- แถบเมนูด้านบน (ติดขอบบนตลอดเวลา) -->
+    <header class="sticky top-0 z-40 bg-[#151D28] text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-[72px]">
+                <!-- โลโก้ BUS ด้านซ้าย -->
+                <a href="#home" class="flex items-center gap-2.5 group" aria-label="BUS Home">
+                    <img src="images/logo.svg" alt="BUS Logo"
+                        class="w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-105 transition-transform">
+                </a>
+
+                <!-- เมนูนำทางด้านขวา + ตัวเลือกภาษา -->
+                <nav
+                    class="hidden lg:flex items-center space-x-6 xl:space-x-7 text-[13.5px] font-normal text-slate-100">
+                    <a href="#services" onclick="selectAndHighlightService(0)" class="hover:text-[#008E9B] transition"
+                        data-i18n="nav_1">บริการรถบัสทัวร์</a>
+                    <a href="#services" onclick="selectAndHighlightService(1)" class="hover:text-[#008E9B] transition"
+                        data-i18n="nav_2">ท่องเที่ยว & กรุ๊ปส่วนตัว</a>
+                    <a href="#services" onclick="selectAndHighlightService(3)" class="hover:text-[#008E9B] transition"
+                        data-i18n="nav_3">รับส่งพนักงาน & สัมมนา</a>
+                    <a href="#services" onclick="selectAndHighlightService(5)" class="hover:text-[#008E9B] transition"
+                        data-i18n="nav_4">รถบัสโรงเรียน</a>
+                    <a href="#reviews" class="hover:text-[#008E9B] transition" data-i18n="nav_5">รีวิว & ลูกค้า</a>
+                    <a href="#contact" class="hover:text-[#008E9B] transition" data-i18n="nav_6">ติดต่อเรา</a>
+
+                    <!-- ตัวเลือกภาษา (9 ภาษา) -->
+                    <div class="pl-2 border-l border-slate-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-globe text-[#008E9B] text-xs"></i>
+                        <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="เลือกภาษา"
+                            class="bg-[#151D28] text-white text-[13px] hover:text-[#008E9B] focus:outline-none cursor-pointer">
+                            <option value="th">🇹🇭 ไทย</option>
+                            <option value="en">🇬🇧 English</option>
+                            <option value="zh">🇨🇳 中文</option>
+                            <option value="ja">🇯🇵 日本語</option>
+                            <option value="ru">🇷🇺 Русский</option>
+                            <option value="ko">🇰🇷 한국어</option>
+                            <option value="es">🇪🇸 Español</option>
+                            <option value="ar">🇸🇦 العربية</option>
+                            <option value="vi">🇻🇳 Tiếng Việt</option>
+                        </select>
+                    </div>
+                </nav>
+
+                <!-- ปุ่มควบคุมบนมือถือ -->
+                <div class="flex items-center gap-3 lg:hidden">
+                    <select id="lang-select-mobile" onchange="changeLanguage(this.value)" aria-label="เลือกภาษา"
+                        class="text-xs bg-white/10 hover:bg-white/20 text-white px-2 py-1.5 rounded-md focus:outline-none cursor-pointer">
+                        <option value="th" class="bg-[#151D28]">🇹🇭 ไทย</option>
+                        <option value="en" class="bg-[#151D28]">🇬🇧 EN</option>
+                        <option value="zh" class="bg-[#151D28]">🇨🇳 中文</option>
+                        <option value="ja" class="bg-[#151D28]">🇯🇵 日本語</option>
+                        <option value="ru" class="bg-[#151D28]">🇷🇺 RU</option>
+                        <option value="ko" class="bg-[#151D28]">🇰🇷 한국어</option>
+                        <option value="es" class="bg-[#151D28]">🇪🇸 ES</option>
+                        <option value="ar" class="bg-[#151D28]">🇸🇦 AR</option>
+                        <option value="vi" class="bg-[#151D28]">🇻🇳 VI</option>
+                    </select>
+                    <button type="button" id="mobile-menu-btn" aria-label="เมนูหลัก"
+                        class="p-2 text-white hover:text-[#008E9B] focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- เมนูดรอปดาวน์สำหรับมือถือ -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#1A222D] border-t border-slate-800 px-4 pt-3 pb-5 space-y-2">
+            <a href="#services" onclick="closeMobileMenu()"
+                class="block py-2 text-sm text-slate-200 hover:text-[#008E9B]" data-i18n="nav_1">บริการรถบัสทัวร์</a>
+            <a href="#services" onclick="closeMobileMenu()"
+                class="block py-2 text-sm text-slate-200 hover:text-[#008E9B]" data-i18n="nav_2">ท่องเที่ยว &
+                กรุ๊ปส่วนตัว</a>
+            <a href="#services" onclick="closeMobileMenu()"
+                class="block py-2 text-sm text-slate-200 hover:text-[#008E9B]" data-i18n="nav_3">รับส่งพนักงาน &
+                สัมมนา</a>
+            <a href="#services" onclick="closeMobileMenu()"
+                class="block py-2 text-sm text-slate-200 hover:text-[#008E9B]" data-i18n="nav_4">รถบัสโรงเรียน</a>
+            <a href="#reviews" onclick="closeMobileMenu()"
+                class="block py-2 text-sm text-slate-200 hover:text-[#008E9B]" data-i18n="nav_5">รีวิว & ลูกค้า</a>
+            <a href="#contact" onclick="closeMobileMenu()"
+                class="block py-2 text-sm text-slate-200 hover:text-[#008E9B]" data-i18n="nav_6">ติดต่อเรา</a>
+        </div>
+    </header>
+
+    <!-- Hero Section: Split 50/50 Layout (B&W Left, Solid Deep Teal #008E9B Right) -->
+    <section id="home" class="grid grid-cols-1 lg:grid-cols-2 min-h-[540px] lg:min-h-[600px] border-b border-slate-200">
+        <!-- Left 50%: Black & White High-Contrast Photo -->
+        <div class="relative min-h-[320px] lg:min-h-full bg-slate-200 overflow-hidden">
+            <img src="images/photo-1.jpg"
+                onerror="this.src='https://placehold.co/900x700/E2E8F0/1E293B?text=BUS+VIP+TRANSPORT'"
+                alt="บริการให้เช่ารถบัส VIP พร้อมคนขับมืออาชีพ"
+                class="w-full h-full object-cover grayscale contrast-125 brightness-105">
+        </div>
+
+        <!-- Right 50%: Solid Teal (#008E9B) with Crisp White Typography & 2x2 Line-Art Icon Grid -->
+        <div
+            class="bg-[#008E9B] text-white flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-14 lg:py-16">
+            <div class="max-w-lg mx-auto lg:mx-0 w-full">
+                <h1 class="text-5xl sm:text-6xl font-bold tracking-tight text-white mb-2">
+                    BUS
+                </h1>
+                <p class="text-2xl sm:text-3xl font-light text-white/95 leading-snug mb-10" data-i18n="hero_sub">
+                    บริการให้เช่ารถบัสครบวงจร
+                </p>
+
+                <!-- 2x2 Grid of Crisp White Line-Art Vector Icons -->
+                <div class="grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-x-10 sm:gap-y-10">
+                    <!-- Icon 1: ทัวร์และเอเจนซี่ -->
+                    <a href="#services" onclick="selectAndHighlightService(0)"
+                        class="group flex flex-col items-center text-center cursor-pointer">
+                        <div
+                            class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mb-2.5 rounded-2xl bg-white/10 group-hover:bg-white/20 group-hover:-translate-y-1 transition-all">
+                            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none"
+                                stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="32" cy="18" r="9" />
+                                <path d="M14 52c0-10 8-17 18-17s18 7 18 17" />
+                                <path d="M32 35l-3 10 3 4 3-4-3-10z" />
+                            </svg>
+                        </div>
+                        <span class="text-base sm:text-lg font-medium text-white leading-tight"
+                            data-i18n="icon_1">ทัวร์และเอเจนซี่</span>
+                    </a>
+
+                    <!-- Icon 2: ท่องเที่ยว/กรุ๊ปส่วนตัว -->
+                    <a href="#services" onclick="selectAndHighlightService(1)"
+                        class="group flex flex-col items-center text-center cursor-pointer">
+                        <div
+                            class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mb-2.5 rounded-2xl bg-white/10 group-hover:bg-white/20 group-hover:-translate-y-1 transition-all">
+                            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-white" viewBox="0 0 72 64" fill="none"
+                                stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="8" y="18" width="56" height="26" rx="5" />
+                                <path d="M8 31h56" />
+                                <path d="M22 18v13M36 18v13M50 18v13" />
+                                <circle cx="20" cy="46" r="5" fill="#008E9B" />
+                                <circle cx="52" cy="46" r="5" fill="#008E9B" />
+                            </svg>
+                        </div>
+                        <span class="text-base sm:text-lg font-medium text-white leading-tight"
+                            data-i18n="icon_2">ท่องเที่ยว/กรุ๊ปส่วนตัว</span>
+                    </a>
+
+                    <!-- Icon 3: รับส่งพนักงาน/สัมมนา -->
+                    <a href="#services" onclick="selectAndHighlightService(3)"
+                        class="group flex flex-col items-center text-center cursor-pointer">
+                        <div
+                            class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mb-2.5 rounded-2xl bg-white/10 group-hover:bg-white/20 group-hover:-translate-y-1 transition-all">
+                            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none"
+                                stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="18" y="16" width="28" height="38" rx="4" />
+                                <path d="M25 16V10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6" />
+                                <path d="M26 24v22M32 24v22M38 24v22" />
+                                <circle cx="23" cy="56" r="2.5" fill="currentColor" />
+                                <circle cx="41" cy="56" r="2.5" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <span class="text-base sm:text-lg font-medium text-white leading-tight"
+                            data-i18n="icon_3">รับส่งพนักงาน/สัมมนา</span>
+                    </a>
+
+                    <!-- Icon 4: รถบัสโรงเรียน -->
+                    <a href="#services" onclick="selectAndHighlightService(5)"
+                        class="group flex flex-col items-center text-center cursor-pointer">
+                        <div
+                            class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mb-2.5 rounded-2xl bg-white/10 group-hover:bg-white/20 group-hover:-translate-y-1 transition-all">
+                            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none"
+                                stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 24l6 8 8-12 8 12 6-8-3 14H21l-3-14z" />
+                                <path d="M12 46h22l12-5c3-1 5 2 3 4l-13 9H12v-8z" />
+                            </svg>
+                        </div>
+                        <span class="text-base sm:text-lg font-medium text-white leading-tight"
+                            data-i18n="icon_4">รถบัสโรงเรียน</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: About Intro + Horizontal Sliding Service Carousel ('บริการให้เช่ารถบัส') -->
+    <section id="services" class="py-14 sm:py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Left-aligned Intro Paragraph matching Screenshot 2 -->
+            <div class="mb-10">
+                <h2 class="text-lg sm:text-xl font-semibold text-slate-900 mb-3" data-i18n="about_heading">
+                    BUS : บริการให้เช่ารถบัสครบวงจร
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed font-light" data-i18n="about_desc">
+                    เปรียบเสมือนพันธมิตรด้านการเดินทางให้กับองค์กรและคณะทัวร์ของท่าน
+                    ที่จะช่วยดูแลรับ-ส่งและอำนวยความสะดวกสบายให้กับผู้โดยสารทุกท่านตั้งแต่จุดเริ่มต้นจนถึงจุดหมายปลายทาง
+                    พนักงานขับรถมืออาชีพพร้อมให้บริการด้วยความสุภาพ ตรงต่อเวลา
+                    รถบัสทุกคันผ่านการตรวจเช็กมาตรฐานความปลอดภัยระดับสากล รองรับทั้งงานทัวร์ต่างประเทศ ท่องเที่ยว
+                    กรุ๊ปส่วนตัว รับส่งพนักงานโรงงาน งานประชุมสัมมนา และรถบัสโรงเรียน โดยยึดหลัก บริการด้วยใจ
+                </p>
+            </div>
+
+            <!-- Section Heading with Teal Underline (#008E9B) -->
+            <div class="text-center mb-8">
+                <h3 class="text-2xl sm:text-[28px] font-medium text-slate-900 inline-block pb-2.5 border-b-[3px] border-[#008E9B]"
+                    data-i18n="srv_sec_title">
+                    บริการให้เช่ารถบัส
+                </h3>
+            </div>
+
+            <!-- Horizontal Sliding Carousel for 6 Bus Rental Services -->
+            <div class="relative px-6 sm:px-10" onmouseenter="pauseServiceAutoPlay()"
+                onmouseleave="startServiceAutoPlay()">
+                <!-- ปุ่มเลื่อนซ้าย -->
+                <button type="button" onclick="slideService(-1)" aria-label="บริการก่อนหน้า"
+                    class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-12 flex items-center justify-center text-slate-400 hover:text-[#008E9B] transition">
+                    <i class="fa-solid fa-chevron-left text-xl"></i>
+                </button>
+
+                <!-- Service Carousel Track -->
+                <div id="service-track"
+                    class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-2">
+
+                    <!-- Service 1 -->
+                    <div onclick="openQuoteModalWithService('บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ')"
+                        class="service-slide snap-start shrink-0 w-full sm:w-[48%] lg:w-[31.8%] bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
+                            <img src="images/photo-2.jpg"
+                                onerror="this.src='https://placehold.co/600x450/151D28/008E9B?text=01+Tour+Agency'"
+                                alt="บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span
+                                class="absolute top-3 left-3 bg-[#151D28]/90 text-[#4DD0E1] text-xs font-semibold px-2.5 py-1">01
+                                • Inbound & Agency</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4
+                                    class="text-base font-semibold text-slate-900 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                                    1. บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 font-light leading-relaxed mb-4">
+                                    รองรับกรุ๊ปทัวร์ต่างชาติ รับ-ส่งสนามบินและนำเที่ยวทั่วไทย
+                                    คนขับมีประสบการณ์ดูแลนักท่องเที่ยวต่างชาติ พร้อมทีมประสานงานมืออาชีพ
+                                </p>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#008E9B] group-hover:bg-[#007A85] px-3.5 py-2 w-fit transition">
+                                <span data-i18n="srv_btn">ขอใบเสนอราคาบริการนี้</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div onclick="openQuoteModalWithService('บริการรถบัสให้เช่ารถบัสสำหรับการท่องเที่ยว')"
+                        class="service-slide snap-start shrink-0 w-full sm:w-[48%] lg:w-[31.8%] bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
+                            <img src="images/photo-6.jpg"
+                                onerror="this.src='https://placehold.co/600x450/151D28/008E9B?text=02+Sightseeing+Tour'"
+                                alt="บริการรถบัสให้เช่ารถบัสสำหรับการท่องเที่ยว"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span
+                                class="absolute top-3 left-3 bg-[#151D28]/90 text-[#4DD0E1] text-xs font-semibold px-2.5 py-1">02
+                                • Sightseeing</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4
+                                    class="text-base font-semibold text-slate-900 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                                    2. บริการรถบัสให้เช่ารถบัสสำหรับการท่องเที่ยว
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 font-light leading-relaxed mb-4">
+                                    เดินทางท่องเที่ยวพักผ่อนทั่วไทย ทั้งแบบไปเช้า-เย็นกลับ และค้างคืน
+                                    ห้องโดยสารกว้างขวาง แอร์เย็นฉ่ำ เบาะเอนนอนสบาย
+                                </p>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#008E9B] group-hover:bg-[#007A85] px-3.5 py-2 w-fit transition">
+                                <span data-i18n="srv_btn">ขอใบเสนอราคาบริการนี้</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div onclick="openQuoteModalWithService('บริการให้เช่ารถบัสสำหรับทัวร์ส่วนตัว (Private Group Tour)')"
+                        class="service-slide snap-start shrink-0 w-full sm:w-[48%] lg:w-[31.8%] bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
+                            <img src="images/photo-5.jpg"
+                                onerror="this.src='https://placehold.co/600x450/151D28/008E9B?text=03+Private+Group'"
+                                alt="บริการให้เช่ารถบัสสำหรับทัวร์ส่วนตัว (Private Group Tour)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span
+                                class="absolute top-3 left-3 bg-[#151D28]/90 text-[#4DD0E1] text-xs font-semibold px-2.5 py-1">03
+                                • Private Group</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4
+                                    class="text-base font-semibold text-slate-900 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                                    3. บริการให้เช่ารถบัสสำหรับทัวร์ส่วนตัว (Private Group Tour)
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 font-light leading-relaxed mb-4">
+                                    ความเป็นส่วนตัวสูงสุดสำหรับหมู่คณะ ครอบครัวใหญ่ หรือกลุ่มเพื่อน
+                                    กำหนดเส้นทางและเวลาเดินทางเองได้อย่างยืดหยุ่น
+                                </p>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#008E9B] group-hover:bg-[#007A85] px-3.5 py-2 w-fit transition">
+                                <span data-i18n="srv_btn">ขอใบเสนอราคาบริการนี้</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div onclick="openQuoteModalWithService('บริการรถบัสรับส่งพนักงานโรงงาน')"
+                        class="service-slide snap-start shrink-0 w-full sm:w-[48%] lg:w-[31.8%] bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
+                            <img src="images/photo-8.jpg"
+                                onerror="this.src='https://placehold.co/600x450/151D28/008E9B?text=04+Factory+Shuttle'"
+                                alt="บริการรถบัสรับส่งพนักงานโรงงาน"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span
+                                class="absolute top-3 left-3 bg-[#151D28]/90 text-[#4DD0E1] text-xs font-semibold px-2.5 py-1">04
+                                • Factory Shuttle</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4
+                                    class="text-base font-semibold text-slate-900 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                                    4. บริการรถบัสรับส่งพนักงานโรงงาน
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 font-light leading-relaxed mb-4">
+                                    บริการรับ-ส่งพนักงานรายเดือน/รายปีตามกะการทำงาน ตรงต่อเวลา 100%
+                                    วางแผนเส้นทางครอบคลุมนิคมอุตสาหกรรม พร้อมระบบ GPS
+                                </p>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#008E9B] group-hover:bg-[#007A85] px-3.5 py-2 w-fit transition">
+                                <span data-i18n="srv_btn">ขอใบเสนอราคาบริการนี้</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div onclick="openQuoteModalWithService('บริการให้เช่ารถบัสรับส่งลูกค้าสำหรับงานประชุมและสัมมนา')"
+                        class="service-slide snap-start shrink-0 w-full sm:w-[48%] lg:w-[31.8%] bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
+                            <img src="images/photo-4.jpg"
+                                onerror="this.src='https://placehold.co/600x450/151D28/008E9B?text=05+MICE+%26+Seminar'"
+                                alt="บริการให้เช่ารถบัสรับส่งลูกค้าสำหรับงานประชุมและสัมมนา"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span
+                                class="absolute top-3 left-3 bg-[#151D28]/90 text-[#4DD0E1] text-xs font-semibold px-2.5 py-1">05
+                                • MICE & Seminar</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4
+                                    class="text-base font-semibold text-slate-900 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                                    5. บริการให้เช่ารถบัสรับส่งลูกค้าสำหรับงานประชุมและสัมมนา
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 font-light leading-relaxed mb-4">
+                                    รองรับงานอีเวนต์ระดับองค์กร งานประชุม สัมมนา ดูงาน และ Outing บริษัท
+                                    บริหารจัดการตารางเดินรถหลายคันพร้อมกันได้อย่างแม่นยำ
+                                </p>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#008E9B] group-hover:bg-[#007A85] px-3.5 py-2 w-fit transition">
+                                <span data-i18n="srv_btn">ขอใบเสนอราคาบริการนี้</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div onclick="openQuoteModalWithService('บริการให้เช่ารถบัสรับส่งนักเรียน รถบัสโรงเรียน (School Bus)')"
+                        class="service-slide snap-start shrink-0 w-full sm:w-[48%] lg:w-[31.8%] bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group flex flex-col">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
+                            <img src="images/photo-3.jpg"
+                                onerror="this.src='https://placehold.co/600x450/151D28/008E9B?text=06+School+Bus'"
+                                alt="บริการให้เช่ารถบัสรับส่งนักเรียน รถบัสโรงเรียน (School Bus)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span
+                                class="absolute top-3 left-3 bg-[#151D28]/90 text-[#4DD0E1] text-xs font-semibold px-2.5 py-1">06
+                                • School Bus</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4
+                                    class="text-base font-semibold text-slate-900 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                                    6. บริการให้เช่ารถบัสรับส่งนักเรียน รถบัสโรงเรียน (School Bus)
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 font-light leading-relaxed mb-4">
+                                    รับ-ส่งนักเรียนประจำวันและทัศนศึกษานอกสถานที่ เน้นความปลอดภัยสูงสุด
+                                    พนักงานขับรถใจเย็น มีเข็มขัดนิรภัยทุกที่นั่ง
+                                </p>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#008E9B] group-hover:bg-[#007A85] px-3.5 py-2 w-fit transition">
+                                <span data-i18n="srv_btn">ขอใบเสนอราคาบริการนี้</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ปุ่มเลื่อนขวา -->
+                <button type="button" onclick="slideService(1)" aria-label="บริการถัดไป"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-12 flex items-center justify-center text-slate-400 hover:text-[#008E9B] transition">
+                    <i class="fa-solid fa-chevron-right text-xl"></i>
+                </button>
+
+                <!-- จุดบอกตำแหน่งสไลด์ -->
+                <div id="service-dots" class="flex justify-center items-center gap-2 mt-5"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: 'รีวิวความประทับใจ' (Customer Reviews & Chat Testimonials Carousel) -->
+    <section id="reviews" class="py-14 sm:py-16 bg-white border-t border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Centered Heading with Teal Underline (#008E9B) -->
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-[28px] font-medium text-slate-900 inline-block pb-2.5 border-b-[3px] border-[#008E9B]"
+                    data-i18n="rev_sec_title">
+                    รีวิวความประทับใจ
+                </h2>
+            </div>
+
+            <!-- Horizontal Sliding Carousel of Chat & Trip Reviews matching Screenshots 2 & 3 -->
+            <div class="relative px-6 sm:px-10" onmouseenter="pauseReviewAutoPlay()"
+                onmouseleave="startReviewAutoPlay()">
+                <!-- ปุ่มเลื่อนซ้าย -->
+                <button type="button" onclick="slideReview(-1)" aria-label="รีวิวก่อนหน้า"
+                    class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-12 flex items-center justify-center text-slate-400 hover:text-[#008E9B] transition">
+                    <i class="fa-solid fa-chevron-left text-xl"></i>
+                </button>
+
+                <!-- Review Carousel Track -->
+                <div id="review-track"
+                    class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-2">
+
+                    <!-- Review Card 1: Inbound Tour Photo -->
+                    <div onclick="openReviewLightbox(0)"
+                        class="review-slide snap-start shrink-0 w-[48%] sm:w-[31.5%] lg:w-[15.4%] bg-white border border-slate-200 shadow-sm cursor-pointer group overflow-hidden self-start relative">
+                        <img src="images/9619_๒๑๐๓๑๗_2.jpg" alt="รถบัสทัวร์"
+                            class="w-full h-auto block group-hover:scale-105 transition duration-500">
+                    </div>
+
+                    <!-- Review Card 2: Leisure Tour Photo -->
+                    <div onclick="openReviewLightbox(1)"
+                        class="review-slide snap-start shrink-0 w-[48%] sm:w-[31.5%] lg:w-[15.4%] bg-white border border-slate-200 shadow-sm cursor-pointer group overflow-hidden self-start relative">
+                        <img src="images/9619_๒๑๐๓๑๗_89.jpg" alt="ทริปท่องเที่ยวพัทยา"
+                            class="w-full h-auto block group-hover:scale-105 transition duration-500">
+                    </div>
+
+                    <!-- Review Card 3: Trip Photo + Dispatch Check -->
+                    <div onclick="openReviewLightbox(2)"
+                        class="review-slide snap-start shrink-0 w-[48%] sm:w-[31.5%] lg:w-[15.4%] bg-white border border-slate-200 shadow-sm cursor-pointer group overflow-hidden self-start relative">
+                        <img src="images/2095.jpg" alt="ส่งงานรถบัสสนามบิน"
+                            class="w-full h-auto block group-hover:scale-105 transition duration-500">
+                    </div>
+
+                    <!-- Review Card 4: MICE & Seminar Photo -->
+                    <div onclick="openReviewLightbox(3)"
+                        class="review-slide snap-start shrink-0 w-[48%] sm:w-[31.5%] lg:w-[15.4%] bg-white border border-slate-200 shadow-sm cursor-pointer group overflow-hidden self-start relative">
+                        <img src="images/9619_๒๑๐๓๑๗_146.jpg" alt="งานสัมมนา"
+                            class="w-full h-auto block group-hover:scale-105 transition duration-500">
+                    </div>
+
+                    <!-- Review Card 5: Factory Shuttle Photo -->
+                    <div onclick="openReviewLightbox(4)"
+                        class="review-slide snap-start shrink-0 w-[48%] sm:w-[31.5%] lg:w-[15.4%] bg-white border border-slate-200 shadow-sm cursor-pointer group overflow-hidden self-start relative">
+                        <img src="images/26519_๒๑๐๓๑๗_80.jpg" alt="รถรับส่งพนักงาน"
+                            class="w-full h-auto block group-hover:scale-105 transition duration-500">
+                    </div>
+
+                    <!-- Review Card 6: School Bus Photo -->
+                    <div onclick="openReviewLightbox(5)"
+                        class="review-slide snap-start shrink-0 w-[48%] sm:w-[31.5%] lg:w-[15.4%] bg-white border border-slate-200 shadow-sm cursor-pointer group overflow-hidden self-start relative">
+                        <img src="images/26519_๒๑๐๓๑๗_99.jpg" alt="รถบัสโรงเรียน"
+                            class="w-full h-auto block group-hover:scale-105 transition duration-500">
+                    </div>
+
+                    <!-- Review Card 7: Agency Partner Photo -->
+                    <div onclick="openReviewLightbox(6)"
+                        class="review-slide snap-start shrink-0 w-[48%] sm:w-[31.5%] lg:w-[15.4%] bg-white border border-slate-200 shadow-sm cursor-pointer group overflow-hidden self-start relative">
+                        <img src="images/28519_๒๑๐๓๑๗_65.jpg" alt="เอเจนซี่ทัวร์"
+                            class="w-full h-auto block group-hover:scale-105 transition duration-500">
+                    </div>
+
+                    <!-- Review Card 8: Private Group Photo -->
+                    <div onclick="openReviewLightbox(7)"
+                        class="review-slide snap-start shrink-0 w-[48%] sm:w-[31.5%] lg:w-[15.4%] bg-white border border-slate-200 shadow-sm cursor-pointer group overflow-hidden self-start relative">
+                        <img src="images/20190402_๒๑๐๓๑๗_8.jpg" alt="ทัวร์ส่วนตัว"
+                            class="w-full h-auto block group-hover:scale-105 transition duration-500">
+                    </div>
+
+                </div>
+
+                <!-- ปุ่มเลื่อนขวา -->
+                <button type="button" onclick="slideReview(1)" aria-label="รีวิวถัดไป"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-12 flex items-center justify-center text-slate-400 hover:text-[#008E9B] transition">
+                    <i class="fa-solid fa-chevron-right text-xl"></i>
+                </button>
+
+                <!-- จุดบอกตำแหน่งสไลด์ -->
+                <div id="review-dots" class="flex justify-center items-center gap-2 mt-5"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: 'ลูกค้าของเรา' (Our Clients 7-Column Grid on Light Gray Background #F4F5F7) -->
+    <section id="clients" class="py-14 sm:py-16 bg-[#F4F5F7] border-t border-slate-200/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Centered Heading with Teal Underline (#008E9B) -->
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-[28px] font-medium text-slate-900 inline-block pb-2.5 border-b-[3px] border-[#008E9B]"
+                    data-i18n="cli_sec_title">
+                    ลูกค้าของเรา
+                </h2>
+            </div>
+
+            <!-- 7-Column Desktop Responsive Grid (21 Corporate / Hotel / Industrial / School Client Cards) -->
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-3 sm:gap-4">
+                <!-- Row 1 -->
+                <div
+                    class="aspect-square bg-[#0F233C] text-white flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-lg font-serif tracking-widest">MYTT</span>
+                    <span class="text-[7px] tracking-[0.2em] text-slate-300 mt-0.5">BEACH HOTEL</span>
+                </div>
+                <div
+                    class="aspect-square bg-[#1E1B18] text-[#D4AF37] flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <i class="fa-solid fa-crown text-base mb-1"></i>
+                    <span class="text-[9px] font-serif italic text-center">The Okura Prestige</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-[#A6192E] flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-2xl font-serif font-bold leading-none">M</span>
+                    <span class="text-[8px] font-bold tracking-widest text-slate-800 mt-1">MARRIOTT</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-[#9A7B4F] flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-sm font-serif tracking-widest">lebua</span>
+                    <span class="text-[6px] tracking-widest text-slate-500 uppercase">Hotels & Resorts</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-slate-800 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <div class="flex gap-1 mb-1">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                    </div>
+                    <span class="text-[8px] font-bold text-center leading-tight">BACC BANGKOK</span>
+                </div>
+                <div
+                    class="aspect-square bg-[#005EB8] text-white flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-sm font-bold italic">Holiday Inn</span>
+                    <span class="text-[8px] bg-white text-[#005EB8] px-1.5 font-semibold mt-0.5">Express</span>
+                </div>
+                <div
+                    class="aspect-square bg-[#B8864B] text-white flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-[9px] font-serif text-center leading-tight">Grande Centre Point</span>
+                    <span class="text-[6px] tracking-widest mt-0.5 opacity-80">BANGKOK</span>
+                </div>
+
+                <!-- Row 2 -->
+                <div
+                    class="aspect-square bg-white text-slate-800 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-xs font-serif italic font-semibold">Oakwood</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-[#0066B2] flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <i class="fa-solid fa-fire-flame-curved text-lg text-sky-500"></i>
+                    <span class="text-xs font-extrabold tracking-tight">ptt <span
+                            class="font-normal text-[8px] text-slate-500">Group</span></span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-[#DB0011] flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-[10px] font-extrabold tracking-tight">HSBC BWF</span>
+                    <span class="text-[7px] text-slate-500">World Tour</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-slate-900 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-base font-black text-orange-500 leading-none">TS</span>
+                    <span class="text-[7px] font-bold tracking-wider mt-1">TECHSAUCE</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-[#1E3A8A] flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <i class="fa-solid fa-gopuram text-base mb-0.5"></i>
+                    <span class="text-[8px] font-bold text-center">ททท. TAT</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-orange-600 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <i class="fa-solid fa-bolt text-base mb-0.5"></i>
+                    <span class="text-[7px] font-bold text-slate-700 text-center">MINISTRY OF ENERGY</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-sky-700 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <i class="fa-solid fa-shield-halved text-base mb-0.5"></i>
+                    <span class="text-[7px] font-bold text-slate-700 text-center">ROYAL THAI AIR</span>
+                </div>
+
+                <!-- Row 3 -->
+                <div
+                    class="aspect-square bg-white text-emerald-700 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <i class="fa-solid fa-globe text-base mb-0.5"></i>
+                    <span class="text-[7px] font-bold text-slate-700 text-center">DIGITAL ECONOMY</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-amber-500 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <i class="fa-solid fa-sun text-lg mb-0.5"></i>
+                    <span class="text-[9px] font-semibold text-slate-800">myanmar</span>
+                    <span class="text-[6px] text-slate-400">airways</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-slate-900 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-lg font-bold leading-none">R</span>
+                    <span class="text-[7px] font-bold tracking-widest mt-1">RODENSTOCK</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-indigo-900 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <div
+                        class="w-8 h-8 rounded-full border-2 border-indigo-900 flex items-center justify-center text-[10px] font-bold">
+                        AS</div>
+                    <span class="text-[7px] font-semibold mt-1">AT SIAM TRAVEL</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-emerald-700 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-[9px] font-extrabold text-orange-500">PATTANA</span>
+                    <span class="text-[6px] font-bold text-emerald-700">GOLF CLUB & RESORT</span>
+                </div>
+                <div
+                    class="aspect-square bg-white text-sky-700 flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-xs font-serif italic font-bold">InnViaggi</span>
+                    <span class="text-[6px] text-slate-400">Asia Tour Operator</span>
+                </div>
+                <div
+                    class="aspect-square bg-[#F97316] text-white flex flex-col items-center justify-center p-2 shadow-sm hover:scale-105 transition">
+                    <span class="text-[9px] font-bold leading-tight text-center">american<br>music<br>abroad</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Dark Charcoal Footer (#22252A) matching Screenshot 5 -->
+    <footer id="contact" class="bg-[#22252A] text-slate-300 pt-14 pb-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+
+                <!-- Column 1: BUS CO., LTD. Contact Info + Request Quote CTA -->
+                <div>
+                    <h3 data-config="companyName" class="text-white text-lg font-medium tracking-wide uppercase mb-5">
+                        BUS CO., LTD.
+                    </h3>
+                    <ul class="space-y-2 text-[13.5px] text-slate-300 font-light">
+                        <li>Tel : <a href="tel:02XXXXXXX" data-config="phone"
+                                class="hover:text-[#4DD0E1] transition">02-XXX-XXXX /
+                                09X-XXX-XXXX</a></li>
+                        <li>Email : <a href="mailto:con@bus.co.th"
+                                class="hover:text-[#4DD0E1] transition">con@bus.co.th</a></li>
+                        <li>LineOA : <a href="https://line.me/R/ti/p/@bus" target="_blank" rel="noopener noreferrer"
+                                class="text-[#4DD0E1] font-medium hover:underline">@bus</a></li>
+                    </ul>
+
+                    <!-- Quick Quote Button & Inline Mini Form -->
+                    <div class="mt-6 pt-5 border-t border-slate-700/70">
+                        <button type="button"
+                            onclick="openQuoteModalWithService('บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ')"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#008E9B] hover:bg-[#007A85] text-white font-semibold text-xs sm:text-sm px-5 py-2.5 transition shadow">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <span data-i18n="quote_btn">ขอใบเสนอราคาออนไลน์</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Column 2: Blog with Teal Underline (#008E9B) -->
+                <div>
+                    <h3 class="text-white text-base font-medium inline-block pb-1 border-b-2 border-[#008E9B] mb-5">
+                        Blog
+                    </h3>
+                    <div class="space-y-4">
+                        <!-- Blog Item 1 -->
+                        <a href="#services" class="flex items-start gap-3.5 group">
+                            <img src="images/photo-1544620347-c4fd4a3d5957.jpg"
+                                onerror="this.src='https://placehold.co/120x80/151D28/008E9B?text=SAFETY'"
+                                alt="มาตรฐานความปลอดภัยรถบัสเช่าเหมาคัน"
+                                class="w-24 h-16 object-cover shrink-0 bg-slate-800 border border-slate-700">
+                            <div>
+                                <h4
+                                    class="text-xs sm:text-[13px] text-slate-200 group-hover:text-[#4DD0E1] transition leading-snug font-normal">
+                                    5 จุดเช็กความปลอดภัยก่อนเลือกเช่ารถบัสสำหรับกรุ๊ปทัวร์และองค์กร
+                                </h4>
+                                <span class="text-[11px] text-slate-400 block mt-1">15 พฤศจิกายน 2026</span>
+                            </div>
+                        </a>
+
+                        <!-- Blog Item 2 -->
+                        <a href="#services" class="flex items-start gap-3.5 group">
+                            <img src="images/photo-1511578314322-379afb476865.jpg"
+                                onerror="this.src='https://placehold.co/120x80/151D28/008E9B?text=MICE+BUS'"
+                                alt="วางแผนจัดรถบัสงานประชุมสัมมนา"
+                                class="w-24 h-16 object-cover shrink-0 bg-slate-800 border border-slate-700">
+                            <div>
+                                <h4
+                                    class="text-xs sm:text-[13px] text-slate-200 group-hover:text-[#4DD0E1] transition leading-snug font-normal">
+                                    วิธีวางแผนจัดตารางรถบัสรับ-ส่งลูกค้าสำหรับงานประชุมสัมมนาขนาดใหญ่
+                                </h4>
+                                <span class="text-[11px] text-slate-400 block mt-1">28 ตุลาคม 2026</span>
+                            </div>
+                        </a>
+
+                        <!-- Blog Item 3 -->
+                        <a href="#services" class="flex items-start gap-3.5 group">
+                            <img src="images/photo-1509062522246-3755977927d7.jpg"
+                                onerror="this.src='https://placehold.co/120x80/151D28/008E9B?text=SCHOOL+BUS'"
+                                alt="มาตรฐานรถบัสรับส่งนักเรียน"
+                                class="w-24 h-16 object-cover shrink-0 bg-slate-800 border border-slate-700">
+                            <div>
+                                <h4
+                                    class="text-xs sm:text-[13px] text-slate-200 group-hover:text-[#4DD0E1] transition leading-snug font-normal">
+                                    สิ่งที่โรงเรียนและผู้ปกครองควรรู้เกี่ยวกับมาตรฐานรถบัสรับส่งนักเรียน
+                                </h4>
+                                <span class="text-[11px] text-slate-400 block mt-1">10 กันยายน 2026</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- คอลัมน์ 3: รายการบริการ -->
+                <div>
+                    <h3 class="text-white text-base font-medium inline-block pb-1 border-b-2 border-[#008E9B] mb-5">
+                        Service
+                    </h3>
+                    <ul class="space-y-2 text-[13px] text-slate-300 font-light">
+                        <li>
+                            <button type="button"
+                                onclick="openQuoteModalWithService('บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ')"
+                                class="text-left hover:text-[#4DD0E1] transition">
+                                1. บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button"
+                                onclick="openQuoteModalWithService('บริการรถบัสให้เช่ารถบัสสำหรับการท่องเที่ยว')"
+                                class="text-left hover:text-[#4DD0E1] transition">
+                                2. บริการรถบัสให้เช่ารถบัสสำหรับการท่องเที่ยว
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button"
+                                onclick="openQuoteModalWithService('บริการให้เช่ารถบัสสำหรับทัวร์ส่วนตัว (Private Group Tour)')"
+                                class="text-left hover:text-[#4DD0E1] transition">
+                                3. บริการให้เช่ารถบัสสำหรับทัวร์ส่วนตัว (Private Group Tour)
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="openQuoteModalWithService('บริการรถบัสรับส่งพนักงานโรงงาน')"
+                                class="text-left hover:text-[#4DD0E1] transition">
+                                4. บริการรถบัสรับส่งพนักงานโรงงาน
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button"
+                                onclick="openQuoteModalWithService('บริการให้เช่ารถบัสรับส่งลูกค้าสำหรับงานประชุมและสัมมนา')"
+                                class="text-left hover:text-[#4DD0E1] transition">
+                                5. บริการให้เช่ารถบัสรับส่งลูกค้าสำหรับงานประชุมและสัมมนา
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button"
+                                onclick="openQuoteModalWithService('บริการให้เช่ารถบัสรับส่งนักเรียน รถบัสโรงเรียน (School Bus)')"
+                                class="text-left hover:text-[#4DD0E1] transition">
+                                6. บริการให้เช่ารถบัสรับส่งนักเรียน รถบัสโรงเรียน (School Bus)
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- แถบลิขสิทธิ์ด้านล่างสุด -->
+        <div class="bg-[#151D28] py-4 px-4 text-center border-t border-slate-800/80">
+            <p class="text-[11px] tracking-wider text-slate-300 uppercase">
+                &copy;2026 BUS.CO.TH ALL RIGHTS RESERVED.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Bottom-Right Chat Widget ('Message us' pill + Blue Chat Button matching Screenshot 1) -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+        <!-- กล่องเมนูด่วนสำหรับติดต่อ -->
+        <div id="chat-popover" class="hidden bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 w-72 mb-1">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div
+                        class="w-8 h-8 rounded-full bg-[#151D28] text-[#008E9B] flex items-center justify-center text-xs font-bold">
+                        BUS</div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-900" data-i18n="chat_title">ติดต่อฝ่ายขาย BUS</p>
+                        <p class="text-[11px] text-emerald-600 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> <span
+                                data-i18n="chat_status">พร้อมตอบกลับทันที</span>
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleChatPopover()" aria-label="ปิดหน้าต่างแชท"
+                    class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-2">
+                <a href="https://line.me/R/ti/p/@bus" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center gap-3 w-full p-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white font-medium text-xs transition">
+                    <i class="fa-brands fa-line text-xl"></i>
+                    <div>
+                        <span class="block font-semibold">แชทผ่าน Line OA</span>
+                        <span class="text-[11px] opacity-90">ID: @bus</span>
+                    </div>
+                </a>
+                <a href="tel:02XXXXXXX"
+                    class="flex items-center gap-3 w-full p-2.5 rounded-xl bg-[#151D28] hover:bg-slate-800 text-white font-medium text-xs transition">
+                    <i class="fa-solid fa-phone text-base text-[#008E9B]"></i>
+                    <div>
+                        <span class="block font-semibold">โทรสอบถามด่วน</span>
+                        <span data-config="phone" class="text-[11px] text-slate-300">02-XXX-XXXX / 09X-XXX-XXXX</span>
+                    </div>
+                </a>
+                <button type="button"
+                    onclick="toggleChatPopover(); openQuoteModalWithService('บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ');"
+                    class="flex items-center gap-3 w-full p-2.5 rounded-xl bg-[#008E9B] hover:bg-[#007A85] text-white font-semibold text-xs transition text-left">
+                    <i class="fa-solid fa-file-invoice text-base"></i>
+                    <div>
+                        <span class="block" data-i18n="quote_btn">ขอใบเสนอราคาออนไลน์</span>
+                        <span class="text-[10px] font-normal text-white/90">กรอกข้อมูลสรุปส่งเข้า Line ได้ทันที</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 'Message us' Pill + Blue Messenger/Chat Circle Button -->
+        <div class="flex items-center gap-2.5 cursor-pointer group" onclick="toggleChatPopover()">
+            <div
+                class="bg-white text-slate-800 text-xs font-medium px-3.5 py-2 rounded-full shadow-lg border border-slate-100 group-hover:bg-slate-50 transition">
+                Message us
+            </div>
+            <button type="button" aria-label="Message us"
+                class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-[#0084FF] hover:bg-[#0073E6] text-white shadow-xl flex items-center justify-center text-2xl transition transform group-hover:scale-105">
+                <i class="fa-brands fa-facebook-messenger"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Quote Request Modal -->
+    <div id="quote-modal"
+        class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+        onclick="closeQuoteModalBackdrop(event)">
+        <div
+            class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-7 bg-[#008E9B] inline-block"></span>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">ขอใบเสนอราคาเช่ารถบัส (BUS)</h3>
+                        <p class="text-xs text-slate-500">กรอกข้อมูลเพื่อสรุปข้อความส่งให้ทีมงานทาง Line OA (@bus)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeQuoteModal()" aria-label="ปิดหน้าต่าง"
+                    class="text-slate-400 hover:text-slate-700 p-1.5">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- แบบฟอร์มกรอกข้อมูล -->
+            <form id="quote-form" class="space-y-3.5">
+                <div>
+                    <label for="modal-service-select"
+                        class="block text-xs font-semibold text-slate-700 mb-1">ประเภทบริการรถบัส <span
+                            class="text-rose-500">*</span></label>
+                    <select id="modal-service-select" required
+                        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-slate-900 outline-none text-sm bg-white">
+                        <option value="บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ">1.
+                            บริการรถบัสให้เช่ารถบัสสำหรับบริษัททัวร์และเอเจนซี่ต่างประเทศ</option>
+                        <option value="บริการรถบัสให้เช่ารถบัสสำหรับการท่องเที่ยว">2.
+                            บริการรถบัสให้เช่ารถบัสสำหรับการท่องเที่ยว</option>
+                        <option value="บริการให้เช่ารถบัสสำหรับทัวร์ส่วนตัว (Private Group Tour)">3.
+                            บริการให้เช่ารถบัสสำหรับทัวร์ส่วนตัว (Private Group Tour)</option>
+                        <option value="บริการรถบัสรับส่งพนักงานโรงงาน">4. บริการรถบัสรับส่งพนักงานโรงงาน</option>
+                        <option value="บริการให้เช่ารถบัสรับส่งลูกค้าสำหรับงานประชุมและสัมมนา">5.
+                            บริการให้เช่ารถบัสรับส่งลูกค้าสำหรับงานประชุมและสัมมนา</option>
+                        <option value="บริการให้เช่ารถบัสรับส่งนักเรียน รถบัสโรงเรียน (School Bus)">6.
+                            บริการให้เช่ารถบัสรับส่งนักเรียน รถบัสโรงเรียน (School Bus)</option>
+                    </select>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้ติดต่อ / บริษัท <span
+                                class="text-rose-500">*</span></label>
+                        <input type="text" id="q-name" required placeholder="ระบุชื่อหรือบริษัท"
+                            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:border-slate-900 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">เบอร์โทรศัพท์ <span
+                                class="text-rose-500">*</span></label>
+                        <input type="tel" id="q-phone" required placeholder="08X-XXX-XXXX"
+                            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:border-slate-900 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="q-date" class="block text-xs font-semibold text-slate-700 mb-1">วันที่เดินทาง <span
+                                class="text-rose-500">*</span></label>
+                        <input type="date" id="q-date" required
+                            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:border-slate-900 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">จำนวนผู้โดยสาร (ท่าน) <span
+                                class="text-rose-500">*</span></label>
+                        <input type="number" id="q-pax" min="1" required placeholder="เช่น 40"
+                            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:border-slate-900 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">จุดรับ - จุดส่ง / รายละเอียดเส้นทาง
+                        <span class="text-rose-500">*</span></label>
+                    <textarea id="q-route" rows="2" required
+                        placeholder="เช่น รับสนามบินสุวรรณภูมิ - ส่งพัทยา 2 วัน 1 คืน"
+                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:border-slate-900 outline-none text-sm"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-[#008E9B] hover:bg-[#007A85] text-white font-bold py-3 rounded-lg transition text-sm shadow">
+                    สร้างข้อความขอใบเสนอราคา
+                </button>
+            </form>
+
+            <!-- กล่องแสดงข้อความสรุปเพื่อส่ง Line -->
+            <div id="quote-result-box" class="hidden mt-4 pt-4 border-t border-slate-200">
+                <p class="text-xs font-semibold text-emerald-700 mb-2"><i class="fa-solid fa-circle-check mr-1"></i>
+                    สรุปข้อมูลเรียบร้อย คัดลอกส่งใน Line OA (@bus) ได้เลย:</p>
+                <textarea id="quote-summary-text" rows="6" readonly aria-label="สรุปข้อความขอใบเสนอราคา"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-700 outline-none resize-none"></textarea>
+                <div id="copy-toast"
+                    class="hidden text-center text-[11px] font-medium text-emerald-700 bg-emerald-50 py-1.5 rounded mt-2">
+                    คัดลอกข้อความเรียบร้อยแล้ว!
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 mt-3">
+                    <button type="button" onclick="copyQuoteText()"
+                        class="py-2.5 px-3 rounded-lg bg-[#151D28] text-white text-xs font-semibold hover:bg-slate-800 transition">
+                        <i class="fa-regular fa-copy mr-1"></i> คัดลอกข้อความ
+                    </button>
+                    <a href="https://line.me/R/ti/p/@bus" target="_blank" rel="noopener noreferrer"
+                        class="py-2.5 px-3 rounded-lg bg-[#06C755] text-white text-xs font-semibold hover:bg-[#05b34c] transition text-center flex items-center justify-center gap-1">
+                        <i class="fa-brands fa-line text-base"></i> เปิด Line @bus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- หน้าต่างขยายดูภาพรีวิว -->
+    <div id="review-lightbox"
+        class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+        onclick="closeReviewLightboxBackdrop(event)">
+        <div class="relative max-w-md w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+            <button type="button" onclick="closeReviewLightbox()" aria-label="ปิดหน้าต่าง"
+                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-black flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="lightbox-body" class="p-6 bg-[#8CABD9] min-h-[340px] flex flex-col justify-center"></div>
+            <div class="p-4 bg-white flex items-center justify-between">
+                <div>
+                    <span id="lb-tag" class="text-[11px] font-bold bg-[#008E9B] text-white px-2 py-0.5"></span>
+                    <p id="lb-title" class="text-sm font-semibold text-slate-900 mt-1"></p>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="stepReviewLightbox(-1)" aria-label="รีวิวก่อนหน้า"
+                        class="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button type="button" onclick="stepReviewLightbox(1)" aria-label="รีวิวถัดไป"
+                        class="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- สคริปต์ตั้งค่าข้อมูลเว็บไซต์ (แก้ไขง่าย) -->
+    <script src="config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/quote.js"></script>
+</body>
+
+</html>
