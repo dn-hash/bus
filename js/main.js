@@ -112,10 +112,15 @@ function openVehicleModal(idx) {
     document.getElementById('vehicle-modal').classList.remove('hidden');
 }
 
-function closeVehicleModal() {
+function closeVehicleModal(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    window.__modalJustClosedAt = Date.now();
     document.getElementById('vehicle-modal').classList.add('hidden');
 }
 
 function closeVehicleModalBackdrop(e) {
-    if (e.target.id === 'vehicle-modal') closeVehicleModal();
+    if (e.target.id === 'vehicle-modal') closeVehicleModal(e);
 }

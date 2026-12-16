@@ -161,6 +161,7 @@ function pauseReviewAutoPlay() { stopReviewAutoPlay(); }
 function stopReviewAutoPlay() { if (reviewTimer) { clearInterval(reviewTimer); reviewTimer = null; } }
 
 function openReviewLightbox(idx) {
+    if (window.__modalJustClosedAt && Date.now() - window.__modalJustClosedAt < 400) return;
     currentLbIdx = idx;
     renderLightbox();
     document.getElementById('review-lightbox').classList.remove('hidden');
