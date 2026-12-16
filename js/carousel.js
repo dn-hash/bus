@@ -186,8 +186,10 @@ function renderLightbox() {
     const slideImg = slides[currentLbIdx];
     const item = reviewDetails[currentLbIdx] || { tag: '', title: '' };
     const body = document.getElementById('lightbox-body');
-    document.getElementById('lb-tag').textContent = item.tag;
-    document.getElementById('lb-title').textContent = item.title;
+    const tagEl = document.getElementById('lb-tag');
+    const titleEl = document.getElementById('lb-title');
+    if (tagEl) tagEl.textContent = item.tag;
+    if (titleEl) titleEl.textContent = item.title;
 
     const imgSrc = slideImg ? slideImg.src : (item.img || '');
     const imgAlt = slideImg ? slideImg.alt : (item.title || 'รีวิว');

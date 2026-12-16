@@ -1,12 +1,20 @@
 :root {
-    --brand-dark: #151D28;
-    --brand-charcoal: #22252A;
     --brand-teal: #008E9B;
+    /* สีหลักของเว็บ (ปุ่ม, แถบด้านบน, เส้นขีด) */
     --brand-teal-hover: #007A85;
+    /* สีปุ่มตอนเอาเมาส์ชี้ */
     --brand-teal-light: #4DD0E1;
+    /* สีตัวอักษรเด่นตอนเอาเมาส์ชี้ */
+    --brand-dark: #151D28;
+    /* สีแถบเมนูด้านบน และแถบลิขสิทธิ์ด้านล่าง */
+    --brand-charcoal: #22252A;
+    /* สีพื้นหลังส่วนท้ายเว็บ (Footer) */
     --brand-gray-bg: #F4F5F7;
+    /* สีพื้นหลังส่วนบริการ (เทาอ่อน) */
     --text-main: #1E293B;
+    /* สีตัวอักษรหลัก */
     --bg-white: #FFFFFF;
+    /* สีพื้นหลังหน้าเว็บ */
 }
 
 body {
@@ -28,4 +36,45 @@ body {
     .no-scrollbar {
         scrollbar-width: none;
     }
+}
+
+/* เชื่อมค่าสีหลักจาก :root ให้มีผลกับทุกส่วนของเว็บไซต์ */
+.bg-\[\#008E9B\] {
+    background-color: var(--brand-teal) !important;
+}
+
+.hover\:bg-\[\#007A85\]:hover {
+    background-color: var(--brand-teal-hover) !important;
+}
+
+.text-\[\#008E9B\] {
+    color: var(--brand-teal) !important;
+}
+
+.hover\:text-\[\#008E9B\]:hover {
+    color: var(--brand-teal) !important;
+}
+
+.border-\[\#008E9B\] {
+    border-color: var(--brand-teal) !important;
+}
+
+.hover\:text-\[\#4DD0E1\]:hover {
+    color: var(--brand-teal-light) !important;
+}
+
+.text-\[\#4DD0E1\] {
+    color: var(--brand-teal-light) !important;
+}
+
+.bg-\[\#151D28\] {
+    background-color: var(--brand-dark) !important;
+}
+
+.bg-\[\#22252A\] {
+    background-color: var(--brand-charcoal) !important;
+}
+
+.bg-\[\#F4F5F7\] {
+    background-color: var(--brand-gray-bg) !important;
 }
