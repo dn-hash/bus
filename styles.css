@@ -78,3 +78,8 @@ body {
 .bg-\[\#F4F5F7\] {
     background-color: var(--brand-gray-bg) !important;
 }
+
+/* ป้องกันแถบสไลด์แนวนอนบล็อกการเลื่อนหน้าจอขึ้น-ลงบนมือถือ */
+#service-track, #review-track {
+    touch-action: pan-x pan-y;
+}

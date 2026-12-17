@@ -1,3 +1,4 @@
+let serviceIdx = 0;
 let serviceTimer = null;
 
 function initServiceCarousel() {
