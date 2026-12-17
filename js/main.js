@@ -40,6 +40,12 @@ function applySiteConfig() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    if (!window.location.hash) {
+        window.scrollTo(0, 0);
+    }
     applySiteConfig();
     initServiceCarousel();
     initReviewCarousel();
