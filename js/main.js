@@ -80,7 +80,7 @@ const vehicleData = [
         feat1: 'เบาะ VIP กว้างขวาง ช่องเก็บสัมภาระขนาดใหญ่ ระบบปรับอากาศ ทีวี คาราโอเกะ และช่องชาร์จ USB',
         feat2: 'มีทีมประสานงานดูแลตลอดทริป พร้อมระบบ GPS ติดตามรถแบบเรียลไทม์ มั่นใจได้ทุกเส้นทาง',
         images: [
-            'images/photo-11.jpg',
+            'images/photo-7.jpg',
             'images/photo-10.jpeg',
             'images/photo-13.jpeg',
             'images/photo-1.jpeg'
