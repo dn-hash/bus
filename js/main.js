@@ -62,8 +62,8 @@ const vehicleData = [
         images: [
             'images/photo-9.jpeg',
             'images/photo-10.jpeg',
-            'images/photo-13.jpeg',
-            'images/photo-1.jpeg'
+            'images/photo-15.jpeg',
+            'images/photo-16.jpeg'
         ]
     },
     {
@@ -75,8 +75,8 @@ const vehicleData = [
         images: [
             'images/photo-12.jpg',
             'images/photo-10.jpeg',
-            'images/photo-13.jpeg',
-            'images/photo-1.jpeg'
+            'images/photo-15.jpeg',
+            'images/photo-16.jpeg'
         ]
     },
     {
@@ -88,8 +88,8 @@ const vehicleData = [
         images: [
             'images/photo-7.jpg',
             'images/photo-10.jpeg',
-            'images/photo-13.jpeg',
-            'images/photo-1.jpeg'
+            'images/photo-15.jpeg',
+            'images/photo-16.jpeg'
         ]
     }
 ];
