@@ -1,4 +1,4 @@
-// ==========================================
+﻿// ==========================================
 let currentLang = 'th';
 const i18nData = {
     th: {
@@ -8,7 +8,7 @@ const i18nData = {
         nav_4: "รถบัสโรงเรียน",
         nav_5: "รีวิว & ลูกค้า",
         nav_6: "ติดต่อเรา",
-        hero_sub: "บริการให้เช่ารถบัสครบวงจร",
+        hero_sub: "บริการให้เช่ารถบัสโดยสารครบวงจร",
         icon_1: "ทัวร์และเอเจนซี่",
         icon_2: "ท่องเที่ยว/กรุ๊ปส่วนตัว",
         icon_3: "รับส่งพนักงาน/สัมมนา",
@@ -202,7 +202,7 @@ const i18nData = {
 };
 
 const pageTitles = {
-    th: 'BUS - บริการให้เช่ารถบัสครบวงจร',
+    th: 'BUS - บริการให้เช่ารถบัสโดยสารครบวงจร',
     en: 'BUS - Complete VIP Bus Rental Service',
     zh: 'BUS - 一站式VIP巴士租赁服务',
     ja: 'BUS - 総合VIPバスレンタルサービス',
@@ -212,6 +212,8 @@ const pageTitles = {
     ar: 'BUS - خدمة تأجير حافلات VIP متكاملة',
     vi: 'BUS - Dịch Vụ Cho Thuê Xe Buýt VIP Trọn Gói'
 };
+
+Object.keys(i18nData).forEach(l => { i18nData[l].footer_company = l === 'th' ? 'บริษัท จ๊อบอะนะ จำกัด' : 'JOB ANA CO., LTD.'; i18nData[l].footer_tax = l === 'th' ? 'เลขประจำตัวผู้เสียภาษี 0105556100097' : 'Tax ID No. : 0105556100097'; });
 
 function changeLanguage(lang) {
     if (!i18nData[lang]) return;

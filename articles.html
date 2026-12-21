@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทความ - Bus Charter Thailand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#F4F5F7] antialiased">
+    <!-- แถบเมนูด้านบน -->
+    <header class="sticky top-0 z-40 bg-[#151D28] text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5 group" aria-label="BUS Home">
+                <img src="images/logos/logo.svg" alt="BUS Logo" class="w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-105 transition-transform">
+            </a>
+            <a href="index.html" class="inline-flex items-center gap-2 text-sm text-slate-100 hover:text-[#4DD0E1] transition">
+                <i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก
+            </a>
+        </div>
+    </header>
+
+    <!-- เนื้อหาบทความ -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 inline-block pb-2.5 border-b-2 border-[#008E9B]">
+                บทความและสาระน่ารู้
+            </h1>
+            <p class="text-sm text-slate-600 mt-3">เคล็ดลับการเลือกรถบัสเช่าเหมาและมาตรฐานความปลอดภัยสำหรับการเดินทาง</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- บทความที่ 1 -->
+            <article onclick="openArticle(0)" class="bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group overflow-hidden flex flex-col">
+                <div class="h-48 bg-slate-100 overflow-hidden">
+                    <img src="images/buses/1_5 จุดเช็กความปลอดภัยรถทัวร์.png" alt="5 จุดเช็กความปลอดภัยก่อนเลือกเช่ารถบัส" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-semibold text-[#008E9B] uppercase">15 พฤศจิกายน 2026</span>
+                        <h2 class="text-base font-bold text-slate-900 mt-1 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                            5 จุดเช็กความปลอดภัยก่อนเลือกเช่ารถบัสสำหรับกรุ๊ปทัวร์และองค์กร
+                        </h2>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            ตรวจสอบใบอนุญาตประกอบการขนส่ง ประกันภัยผู้โดยสาร ระบบเบรกและยาง ทางออกฉุกเฉิน และความพร้อมของพนักงานขับรถก่อนออกเดินทางทุกครั้ง
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#008E9B]">
+                        อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                </div>
+            </article>
+
+            <!-- บทความที่ 2 -->
+            <article onclick="openArticle(1)" class="bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group overflow-hidden flex flex-col">
+                <div class="h-48 bg-slate-100 overflow-hidden">
+                    <img src="images/buses/2_คู่มือวางแผนรถรับส่งงานประชุม.png" alt="วิธีวางแผนจัดตารางรถบัสรับ-ส่งงานประชุมสัมมนา" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-semibold text-[#008E9B] uppercase">28 ตุลาคม 2026</span>
+                        <h2 class="text-base font-bold text-slate-900 mt-1 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                            วิธีวางแผนจัดตารางรถบัสรับ-ส่งลูกค้าสำหรับงานประชุมสัมมนาขนาดใหญ่
+                        </h2>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            เทคนิคการคำนวณจำนวนรถและรอบเวลา การจัดจุดขึ้น-ลงรถหน้าศูนย์ประชุม และการประสานงานทีมปล่อยรถให้ตรงเวลาเป๊ะ
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#008E9B]">
+                        อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                </div>
+            </article>
+
+            <!-- บทความที่ 3 -->
+            <article onclick="openArticle(2)" class="bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer group overflow-hidden flex flex-col">
+                <div class="h-48 bg-slate-100 overflow-hidden">
+                    <img src="images/buses/3_มาตรฐานรถบัสรับส่งนักเรียน.png" alt="มาตรฐานรถบัสรับส่งนักเรียน" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-semibold text-[#008E9B] uppercase">10 กันยายน 2026</span>
+                        <h2 class="text-base font-bold text-slate-900 mt-1 mb-2 leading-snug group-hover:text-[#008E9B] transition">
+                            สิ่งที่โรงเรียนและผู้ปกครองควรรู้เกี่ยวกับมาตรฐานรถบัสรับส่งนักเรียน
+                        </h2>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            มาตรฐานเข็มขัดนิรภัยทุกที่นั่ง ระบบติดตาม GPS แบบเรียลไทม์ และการตรวจเช็กสภาพรถประจำวันเพื่อความปลอดภัยสูงสุดของนักเรียน
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#008E9B]">
+                        อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- หน้าต่างอ่านรายละเอียดบทความ -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeArticle()">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeArticle()" aria-label="ปิดหน้าต่าง"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="am-date" class="text-xs font-semibold text-[#008E9B] uppercase"></span>
+            <h2 id="am-title" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 mb-4 pr-8"></h2>
+            <div class="rounded-xl overflow-hidden bg-slate-100 border border-slate-200 mb-5">
+                <img id="am-img" src="" alt="" class="w-full h-auto object-contain">
+            </div>
+            <p id="am-body" class="text-sm text-slate-700 leading-relaxed mb-4"></p>
+            <ul id="am-points" class="space-y-2 text-sm text-slate-600"></ul>
+        </div>
+    </div>
+
+    <script>
+        const articlesData = [
+            {
+                date: '15 พฤศจิกายน 2026',
+                title: '5 จุดเช็กความปลอดภัยก่อนเลือกเช่ารถบัสสำหรับกรุ๊ปทัวร์และองค์กร',
+                img: 'images/buses/1_5 จุดเช็กความปลอดภัยรถทัวร์.png',
+                body: 'การเลือกเช่ารถบัสสำหรับกรุ๊ปทัวร์หรือองค์กร ความปลอดภัยต้องมาเป็นอันดับหนึ่ง ควรตรวจสอบ 5 จุดสำคัญก่อนตัดสินใจจอง:',
+                points: [
+                    '1. ตรวจสอบสภาพรถทั้งภายนอกและภายใน รวมถึงระบบปรับอากาศและความสะอาด',
+                    '2. ตรวจสอบระบบความปลอดภัย เช่น เบรก ยาง ไฟส่องสว่าง ทางออกฉุกเฉิน และถังดับเพลิง',
+                    '3. ตรวจสอบประวัติพนักงานขับรถ มีใบอนุญาตขับขี่รถสาธารณะและประสบการณ์ตรง',
+                    '4. มีประกันภัยคุ้มครองผู้โดยสารและตัวรถครบถ้วนตามกฎหมาย',
+                    '5. เลือกบริษัทที่น่าเชื่อถือ มีทีมประสานงานและบริการหลังการขายที่พร้อมดูแลตลอดทริป'
+                ]
+            },
+            {
+                date: '28 ตุลาคม 2026',
+                title: 'วิธีวางแผนจัดตารางรถบัสรับ-ส่งลูกค้าสำหรับงานประชุมสัมมนาขนาดใหญ่',
+                img: 'images/buses/2_คู่มือวางแผนรถรับส่งงานประชุม.png',
+                body: 'งานประชุมสัมมนาขนาดใหญ่ที่มีผู้เข้าร่วมจำนวนมาก จำเป็นต้องวางแผนระบบขนส่งอย่างเป็นระบบเพื่อความตรงต่อเวลา:',
+                points: [
+                    '1. ประเมินจำนวนผู้เข้าร่วมงานเพื่อคำนวณขนาดและจำนวนรถบัสที่เหมาะสม',
+                    '2. กำหนดเส้นทางและจุดรับ-ส่งให้ครอบคลุมโรงแรมที่พักและศูนย์ประชุม',
+                    '3. จัดตารางเวลาเดินรถและรอบรถให้สอดคล้องกับกำหนดการงาน',
+                    '4. เตรียมรถสำรองและเจ้าหน้าที่ภาคสนามคอยอำนวยความสะดวกหน้างาน',
+                    '5. มีทีมดูแลและสื่อสารข้อมูลแบบเรียลไทม์เพื่อให้การเดินทางราบรื่นที่สุด'
+                ]
+            },
+            {
+                date: '10 กันยายน 2026',
+                title: 'สิ่งที่โรงเรียนและผู้ปกครองควรรู้เกี่ยวกับมาตรฐานรถบัสรับส่งนักเรียน',
+                img: 'images/buses/3_มาตรฐานรถบัสรับส่งนักเรียน.png',
+                body: 'ความปลอดภัยของนักเรียนในการเดินทางไป-กลับโรงเรียนหรือทัศนศึกษา เป็นสิ่งที่โรงเรียนและผู้ปกครองให้ความสำคัญสูงสุด:',
+                points: [
+                    '1. รถบัสต้องได้มาตรฐาน มีใบอนุญาตประกอบการขนส่งและผ่านการตรวจสภาพจากกรมการขนส่งทางบก',
+                    '2. มีเข็มขัดนิรภัยครบทุกที่นั่ง พร้อมระบบป้องกันอัคคีภัยและค้อนทุบกระจก',
+                    '3. พนักงานขับรถมีคุณสมบัติครบถ้วน ผ่านการตรวจประวัติและอบรมความปลอดภัย',
+                    '4. ตรวจเช็กสภาพรถอย่างสม่ำเสมอ ทั้งระบบเบรก ยาง และระบบไฟ',
+                    '5. มีระบบติดตาม GPS แบบเรียลไทม์และประกันภัยคุ้มครองทุกที่นั่ง'
+                ]
+            }
+        ];
+
+        function openArticle(idx) {
+            const a = articlesData[idx];
+            if (!a) return;
+            document.getElementById('am-date').textContent = a.date;
+            document.getElementById('am-title').textContent = a.title;
+            document.getElementById('am-img').src = a.img;
+            document.getElementById('am-img').alt = a.title;
+            document.getElementById('am-body').textContent = a.body;
+            document.getElementById('am-points').innerHTML = a.points.map(p =>
+                `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-[#008E9B] mt-1 shrink-0"></i><span>${p}</span></li>`
+            ).join('');
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+
+        function closeArticle() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'), 10);
+            if (!isNaN(id) && articlesData[id]) {
+                openArticle(id);
+            }
+        });
+    </script>
+</body>
+</html>
